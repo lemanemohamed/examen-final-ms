@@ -2,6 +2,7 @@ package enset.ma.msgetionbenificiere.command.aggregate;
 
 import enset.ma.msgetionbenificiere.command.commands.CommandCreatBenificier;
 import enset.ma.msgetionbenificiere.command.commands.CommandUpdateBenificier;
+import enset.ma.msgetionbenificiere.command.commands.DeleteBenificierCommand;
 import enset.ma.msgetionbenificiere.events.CreatBenificierEvent;
 import enset.ma.msgetionbenificiere.events.DeleteBenificierEvent;
 import enset.ma.msgetionbenificiere.events.UpdateBenificierEvent;
@@ -47,5 +48,11 @@ public class BenificierAggregate {
     @EventSourcingHandler
     public void handlUpdateCustomerEvent(CommandUpdateBenificier commandUpdateBenificier){
         benificierid=commandUpdateBenificier.id();
+    }
+    @CommandHandler
+    public void deletebenificier(DeleteBenificierCommand deleteBenificierCommand){
+        AggregateLifecycle.apply(new DeleteBenificierEvent(
+                deleteBenificierCommand.id()
+        ));
     }
 }
