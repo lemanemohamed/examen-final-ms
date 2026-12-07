@@ -46,8 +46,8 @@ public class BenificierAggregate {
         ));
     }
     @EventSourcingHandler
-    public void handlUpdateCustomerEvent(CommandUpdateBenificier commandUpdateBenificier){
-        benificierid=commandUpdateBenificier.id();
+    public void handlUpdateCustomerEvent(UpdateBenificierEvent updateBenificierEvent){
+        benificierid=updateBenificierEvent.id();
     }
     @CommandHandler
     public void deletebenificier(DeleteBenificierCommand deleteBenificierCommand){
