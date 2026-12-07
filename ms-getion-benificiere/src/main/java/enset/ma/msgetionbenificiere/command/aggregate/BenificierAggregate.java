@@ -1,7 +1,10 @@
 package enset.ma.msgetionbenificiere.command.aggregate;
 
 import enset.ma.msgetionbenificiere.command.commands.CommandCreatBenificier;
+import enset.ma.msgetionbenificiere.command.commands.CommandUpdateBenificier;
 import enset.ma.msgetionbenificiere.events.CreatBenificierEvent;
+import enset.ma.msgetionbenificiere.events.DeleteBenificierEvent;
+import enset.ma.msgetionbenificiere.events.UpdateBenificierEvent;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.axonframework.commandhandling.CommandHandler;
@@ -30,5 +33,19 @@ public class BenificierAggregate {
     public void handlCustomerCreateEvent(CreatBenificierEvent creatBenificierEvent){
         benificierid=creatBenificierEvent.id();
 
+    }
+    @CommandHandler
+    public void updatebenificierEvent(CommandUpdateBenificier commandUpdateBenificier ){
+        AggregateLifecycle.apply(new UpdateBenificierEvent(
+                commandUpdateBenificier.id(),
+                commandUpdateBenificier.name(),
+                commandUpdateBenificier.prenom(),
+                commandUpdateBenificier.RIB(),
+                commandUpdateBenificier.statusPersone()
+        ));
+    }
+    @EventSourcingHandler
+    public void handlUpdateCustomerEvent(CommandUpdateBenificier commandUpdateBenificier){
+        benificierid=commandUpdateBenificier.id();
     }
 }

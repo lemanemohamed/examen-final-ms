@@ -1,6 +1,7 @@
 package enset.ma.msgetionbenificiere.query.controller;
 
 import enset.ma.msgetionbenificiere.query.dtos.BenificierResponceDto;
+import enset.ma.msgetionbenificiere.query.queries.GetAllBenificierQuery;
 import lombok.RequiredArgsConstructor;
 import org.axonframework.queryhandling.QueryGateway;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,8 +17,9 @@ public class BenificierQueryController {
     private final QueryGateway queryGateway;
 
     @GetMapping("")
-    public CompletableFuture<BenificierResponceDto> getall(){
-        CompletableFuture<BenificierResponceDto> query = queryGateway.query(new GetAllBenificierQuery(), CustomerResponseDTO.class);
-        return  query;
+    public CompletableFuture<BenificierResponceDto> getall() {
+        CompletableFuture<BenificierResponceDto> query = queryGateway.query(new GetAllBenificierQuery(), BenificierResponceDto.class);
+        return query;
 
     }
+}
