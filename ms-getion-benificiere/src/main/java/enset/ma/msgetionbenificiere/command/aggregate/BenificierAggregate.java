@@ -17,7 +17,7 @@ public class BenificierAggregate {
     private String benificierid;
 
     @CommandHandler
-    public BenificierAgregate(CommandCreatBenificier commandCreatBenificier ) {
+    public BenificierAggregate(CommandCreatBenificier commandCreatBenificier ) {
         AggregateLifecycle.apply(new CreatBenificierEvent(
                 commandCreatBenificier.id(),
                 commandCreatBenificier.name(),
