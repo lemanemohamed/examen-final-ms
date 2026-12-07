@@ -55,4 +55,8 @@ public class BenificierAggregate {
                 deleteBenificierCommand.id()
         ));
     }
+    @EventSourcingHandler
+    public void handldletebenificierEvent(DeleteBenificierEvent deleteBenificierEvent){
+        System.out.println("deleted benificier");
+    }
 }

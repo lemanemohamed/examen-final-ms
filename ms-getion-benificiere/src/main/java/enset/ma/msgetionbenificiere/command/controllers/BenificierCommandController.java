@@ -2,6 +2,7 @@ package enset.ma.msgetionbenificiere.command.controllers;
 
 import enset.ma.msgetionbenificiere.command.commands.CommandCreatBenificier;
 import enset.ma.msgetionbenificiere.command.commands.CommandUpdateBenificier;
+import enset.ma.msgetionbenificiere.command.commands.DeleteBenificierCommand;
 import enset.ma.msgetionbenificiere.command.dtos.Benificier;
 import lombok.RequiredArgsConstructor;
 import org.axonframework.commandhandling.gateway.CommandGateway;
